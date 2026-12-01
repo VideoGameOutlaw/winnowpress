@@ -1,0 +1,6 @@
+target/
+node_modules/
+web/winnowpress.wasm
+test-results/
+playwright-report/
+__pycache__/

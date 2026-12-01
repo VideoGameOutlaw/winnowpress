@@ -1,0 +1,14 @@
+[package]
+name = "winnowpress-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "winnowpress"
+path = "src/main.rs"
+
+[dependencies]
+winnowpress = { path = "../winnowpress" }

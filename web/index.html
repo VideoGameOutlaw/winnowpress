@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnowpress: see inside a compressed stream</title>
+<meta name="description" content="Compress text with DEFLATE, Zstandard, LZ4, bzip2, XZ or a context mixer and see every literal, match, table and bit.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#views">Skip to the anatomy</a>
+<header class="masthead">
+  <p class="lot" aria-hidden="true">NET WT. <span id="net">0</span> BYTES</p>
+  <h1>Winnowpress</h1>
+  <p class="tag">Put text in. Look at what the compressor kept.</p>
+</header>
+<main>
+  <section class="sack feed" aria-labelledby="feed-h">
+    <h2 id="feed-h">Feed</h2>
+    <div class="row">
+      <label>Sample
+        <select id="sample"></select>
+      </label>
+      <label class="filebutton">Open a file
+        <input type="file" id="file">
+      </label>
+    </div>
+    <label class="block" for="source">Text to compress. You can also drop a file here, including a .gz, .zst, .lz4, .bz2, .xz or .wpcm.</label>
+    <textarea id="source" rows="7" spellcheck="false"></textarea>
+    <p id="notice" class="notice" role="status"></p>
+  </section>
+
+  <section class="sack press" aria-labelledby="press-h">
+    <h2 id="press-h">Press</h2>
+    <fieldset>
+      <legend>Format</legend>
+      <div id="formats" class="formats"></div>
+    </fieldset>
+    <label class="block" for="level">Level <output id="level-out"></output></label>
+    <input type="range" id="level" min="0" max="12" value="6">
+    <dl id="totals" class="totals"></dl>
+    <button id="download" type="button">Download the stream</button>
+  </section>
+
+  <section class="sack views" id="views" aria-labelledby="views-h" tabindex="-1">
+    <h2 id="views-h">Anatomy</h2>
+    <div role="tablist" aria-label="Views" id="tabs"></div>
+    <div id="panel" role="tabpanel" tabindex="0"></div>
+  </section>
+</main>
+<footer>
+  <p>Everything runs in this page as WebAssembly. Nothing is uploaded. <a href="https://github.com/VideoGameOutlaw/winnowpress">Source and format notes</a>.</p>
+</footer>
+</body>
+</html>
