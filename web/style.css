@@ -35,7 +35,7 @@ body {
 }
 h1 {
   margin: 0;
-  font: 800 clamp(2.6rem, 13vw, 6.4rem)/.95 var(--stencil);
+  font: 800 clamp(1.8rem, 9.6vw, 6.4rem)/.95 var(--stencil);
   letter-spacing: .01em;
   text-transform: uppercase;
   /* Stencil bridges: the ink is cut by two thin bands. */
